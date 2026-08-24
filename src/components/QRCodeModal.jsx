@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { FaDownload, FaCopy, FaCheck, FaTimes, FaShareAlt, FaQrcode } from "react-icons/fa";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.js";
 
 const QRCodeModal = ({ isOpen, onClose, profile }) => {
   const [copied, setCopied] = useState(false);

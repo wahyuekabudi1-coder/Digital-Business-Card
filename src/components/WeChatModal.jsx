@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FaWeixin, FaCopy, FaCheck, FaTimes, FaDownload } from "react-icons/fa";
-import wechatQrImg from "../assets/wechat-qr.jpeg";
+import wechatQrImg from "../assets/wechat-qr.js";
 
 const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
   const [copied, setCopied] = useState(false);

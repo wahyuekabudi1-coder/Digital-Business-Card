@@ -15,9 +15,9 @@ import { profile, contactLinks, socialLinks, paymentMethods, footer } from "../m
 import PaymentLogo from "./PaymentLogos.jsx";
 import WeChatModal from "./WeChatModal.jsx";
 import { downloadVCard } from "../utils/vcard.js";
-import logo from "../assets/logo.png";
-import portrait from "../assets/portrait.png";
-import worldmap from "../assets/worldmap.png";
+import logo from "../assets/logo.js";
+import portrait from "../assets/portrait.js";
+import worldmap from "../assets/worldmap.js";
 import "./BusinessCard.css";
 
 const contactIcon = {
