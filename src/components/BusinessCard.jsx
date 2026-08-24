@@ -11,10 +11,10 @@ import {
   FaUserPlus,
   FaCheckCircle,
 } from "react-icons/fa";
-import { profile, contactLinks, socialLinks, paymentMethods, footer } from "../mock";
-import PaymentLogo from "./PaymentLogos";
-import WeChatModal from "./WeChatModal";
-import { downloadVCard } from "../utils/vcard";
+import { profile, contactLinks, socialLinks, paymentMethods, footer } from "../mock.js";
+import PaymentLogo from "./PaymentLogos.jsx";
+import WeChatModal from "./WeChatModal.jsx";
+import { downloadVCard } from "../utils/vcard.js";
 import logo from "../assets/logo.png";
 import portrait from "../assets/portrait.png";
 import worldmap from "../assets/worldmap.png";
