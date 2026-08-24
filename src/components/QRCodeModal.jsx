@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { FaDownload, FaCopy, FaCheck, FaTimes, FaShareAlt, FaQrcode } from "react-icons/fa";
 import logo from "../assets/logo.png";
-import qrImage from "../assets/qr-code.png";
 
 const QRCodeModal = ({ isOpen, onClose, profile }) => {
   const [copied, setCopied] = useState(false);
@@ -32,7 +31,7 @@ const QRCodeModal = ({ isOpen, onClose, profile }) => {
   const handleDownloadQR = () => {
     // Download static prepared QR or canvas
     const link = document.createElement("a");
-    link.href = qrImage || "/smart-journey-qr.png";
+    link.href = "/smart-journey-qr.png";
     link.download = "smart-journey-qr.png";
     document.body.appendChild(link);
     link.click();
