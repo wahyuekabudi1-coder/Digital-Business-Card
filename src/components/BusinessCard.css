@@ -669,13 +669,24 @@
 }
 
 .sj-wechat-qr-inner {
-  padding: 12px;
+  padding: 10px;
   background: #ffffff;
   border-radius: 16px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
+  max-width: 240px;
+  width: 100%;
+}
+
+.sj-wechat-qr-img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .sj-wechat-qr-inner canvas {

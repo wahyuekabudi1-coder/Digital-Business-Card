@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { QRCodeCanvas } from "qrcode.react";
 import { FaWeixin, FaCopy, FaCheck, FaTimes, FaDownload } from "react-icons/fa";
+import wechatQrImg from "../assets/wechat-qr.jpeg";
 
 const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
   const [copied, setCopied] = useState(false);
@@ -28,8 +28,8 @@ const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
 
   const handleDownloadBarcode = () => {
     const link = document.createElement("a");
-    link.href = "/wechat-qr.png";
-    link.download = `WeChat-${wechatId}-Barcode.png`;
+    link.href = wechatQrImg || "/wechat-qr.jpeg";
+    link.download = `WeChat-${wechatId}-Barcode.jpeg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -69,13 +69,11 @@ const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
         {/* WeChat Barcode Box */}
         <div className="sj-wechat-qr-wrapper">
           <div className="sj-wechat-qr-inner">
-            <QRCodeCanvas
-              value={`weixin://dl/chat?${wechatId}`}
-              size={210}
-              level="H"
-              bgColor="#ffffff"
-              fgColor="#0c2820"
-              includeMargin={false}
+            <img
+              src={wechatQrImg}
+              alt="WeChat Barcode"
+              className="sj-wechat-qr-img"
+              referrerPolicy="no-referrer"
             />
           </div>
           <div className="sj-wechat-id-box">
