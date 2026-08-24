@@ -1,0 +1,6 @@
+{
+  "name": "Smart Journey Digital Business Card",
+  "description": "Digital business card for Wahyu Eka Budi Tania, Founder & CEO of Smart Journey.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
