@@ -318,25 +318,30 @@
   display: grid;
   place-items: center;
   font-size: clamp(21px, 3vh, 25px);
-  color: #ffffff;
-}
-
-.sj-icon--gold {
   color: #e6c14f;
   border: 2px solid #e6c14f;
-  background: rgba(0, 0, 0, 0.15);
+  background: radial-gradient(circle at 35% 35%, rgba(45, 96, 78, 0.45) 0%, rgba(8, 26, 20, 0.75) 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 3px rgba(230, 193, 79, 0.2);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
-.sj-icon--whatsapp {
-  background: linear-gradient(145deg, #37d565, #1fa84f);
-}
-.sj-icon--wechat {
-  background: linear-gradient(145deg, #3ecb3e, #16a916);
-}
-.sj-icon--email {
-  background: linear-gradient(145deg, #4f9dff, #2f6fe0);
-}
+
+.sj-icon--gold,
+.sj-icon--website,
+.sj-icon--whatsapp,
+.sj-icon--wechat,
+.sj-icon--email,
 .sj-icon--location {
-  background: linear-gradient(145deg, #a56bff, #7a3ee0);
+  color: #e6c14f;
+  border: 2px solid #e6c14f;
+  background: radial-gradient(circle at 35% 35%, rgba(45, 96, 78, 0.45) 0%, rgba(8, 26, 20, 0.75) 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 3px rgba(230, 193, 79, 0.2);
+}
+
+.sj-link:hover .sj-icon {
+  color: #fce790;
+  border-color: #fce790;
+  box-shadow: 0 0 14px rgba(230, 193, 79, 0.45);
+  transform: scale(1.04);
 }
 
 .sj-link-body {
@@ -360,22 +365,15 @@
   font-weight: 500;
   line-height: 1.25;
   white-space: pre-line;
+  color: #e6c14f;
 }
 
-.sj-link--website .sj-link-sub {
-  color: #e6c14f;
-}
-.sj-link--whatsapp .sj-link-sub {
-  color: #4bdc7a;
-}
-.sj-link--wechat .sj-link-sub {
-  color: #e6c14f;
-}
-.sj-link--email .sj-link-sub {
-  color: #6fa8ff;
-}
+.sj-link--website .sj-link-sub,
+.sj-link--whatsapp .sj-link-sub,
+.sj-link--wechat .sj-link-sub,
+.sj-link--email .sj-link-sub,
 .sj-link--location .sj-link-sub {
-  color: #b98bff;
+  color: #e6c14f;
 }
 
 .sj-chevron {
@@ -413,7 +411,7 @@
   color: #ffffff;
 }
 
-/* ---- Socials (unified circle system with contact icons) ---- */
+/* ---- Socials (unified circle system with gold luxury theme) ---- */
 .sj-socials {
   position: relative;
   z-index: 2;
@@ -428,37 +426,39 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #ffffff;
-  font-size: clamp(22px, 3.1vh, 25px);
+  color: #e6c14f;
+  font-size: clamp(21px, 3.1vh, 24px);
   cursor: pointer;
-  border: 1px solid rgba(214, 175, 80, 0.35);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  border: 2px solid #e6c14f;
+  background: radial-gradient(circle at 35% 35%, rgba(45, 96, 78, 0.45) 0%, rgba(8, 26, 20, 0.75) 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 3px rgba(230, 193, 79, 0.2);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 .sj-social:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  transform: translateY(-3px) scale(1.06);
+  border-color: #fce790;
+  color: #fce790;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(230, 193, 79, 0.5);
 }
 
-.sj-social--instagram {
-  background: radial-gradient(
-    circle at 30% 107%,
-    #fdf497 0%,
-    #fd5949 45%,
-    #d6249f 60%,
-    #285aeb 90%
-  );
-}
-.sj-social--tiktok {
-  background: #010101;
-}
+.sj-social--instagram,
+.sj-social--tiktok,
 .sj-social--xiaohongshu {
-  background: #fe2c55;
+  color: #e6c14f;
+  border: 2px solid #e6c14f;
+  background: radial-gradient(circle at 35% 35%, rgba(45, 96, 78, 0.45) 0%, rgba(8, 26, 20, 0.75) 100%);
 }
+
 .xhs-text {
-  font-size: clamp(13px, 1.9vh, 16px);
+  font-size: clamp(12px, 1.7vh, 14px);
   font-weight: 800;
-  color: #ffffff;
+  color: #e6c14f;
   letter-spacing: -0.5px;
+  transition: color 0.18s ease;
+}
+
+.sj-social:hover .xhs-text {
+  color: #fce790;
 }
 
 /* ---- Payment methods ---- */
