@@ -2,9 +2,10 @@ import React from "react";
 
 /**
  * Brand-exclusive decorative artwork & stripping layers.
- * Smart Journey: Organic topographic contours, flowing travel route curve, mountain silhouettes.
- * Smart Tech: Fine architectural grid, minimal circuit pathways, geometric network & data-flow lines.
- * Neither brand shares decorative stripping geometry.
+ * Smart Journey: Subtle Mount Bromo & Batok caldera ridge, Kawah Ijen crater contour,
+ *                organic topographic lines, and flowing travel route curves.
+ * Smart Tech: Fine architectural grid, minimal circuit pathways, network nodes,
+ *             and geometric data-flow curves.
  */
 
 export const SmartJourneyDecor = ({ isActive }) => (
@@ -12,103 +13,115 @@ export const SmartJourneyDecor = ({ isActive }) => (
     className={`dbc-decor dbc-decor--journey ${isActive ? "is-active" : ""}`}
     aria-hidden="true"
   >
-    {/* Subtle organic topographic contours & travel route curve */}
     <svg
       className="dbc-decor-svg"
-      viewBox="0 0 440 880"
+      viewBox="0 0 440 900"
       fill="none"
       preserveAspectRatio="xMidYMin slice"
     >
       <defs>
         <linearGradient id="sjGoldStroke" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#F5DE91" stopOpacity="0.65" />
-          <stop offset="50%" stopColor="#D4AF37" stopOpacity="0.38" />
+          <stop offset="0%" stopColor="#F5DE91" stopOpacity="0.62" />
+          <stop offset="50%" stopColor="#D4AF37" stopOpacity="0.34" />
           <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="sjContourSoft" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#F5DE91" stopOpacity="0.22" />
-          <stop offset="65%" stopColor="#D4AF37" stopOpacity="0.1" />
+          <stop offset="0%" stopColor="#F5DE91" stopOpacity="0.2" />
+          <stop offset="65%" stopColor="#D4AF37" stopOpacity="0.09" />
           <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="sjMountainBack" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#315B4F" stopOpacity="0.28" />
+        <linearGradient id="sjBromoBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#315B4F" stopOpacity="0.3" />
           <stop offset="100%" stopColor="#0B211B" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="sjMountainFront" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1B4236" stopOpacity="0.42" />
-          <stop offset="100%" stopColor="#0B211B" stopOpacity="0.08" />
+        <linearGradient id="sjIjenFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1B4438" stopOpacity="0.44" />
+          <stop offset="100%" stopColor="#0B211B" stopOpacity="0.06" />
         </linearGradient>
+        <radialGradient id="sjSunriseGlow" cx="50%" cy="78%" r="42%">
+          <stop offset="0%" stopColor="#F5DE91" stopOpacity="0.14" />
+          <stop offset="55%" stopColor="#D4AF37" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#0B211B" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
-      {/* Upper-right organic topographic contour ribbons */}
+      {/* Upper-right organic topographic contours */}
       <path
-        d="M250 -20 C 295 42, 355 55, 452 38"
+        d="M250 -20 C 296 42, 356 56, 452 38"
         stroke="url(#sjContourSoft)"
         strokeWidth="1"
       />
       <path
-        d="M210 -20 C 272 68, 352 96, 456 76"
+        d="M208 -20 C 272 68, 352 96, 456 76"
         stroke="url(#sjContourSoft)"
-        strokeWidth="0.95"
+        strokeWidth="0.9"
       />
       <path
-        d="M172 -18 C 254 96, 352 138, 460 120"
-        stroke="url(#sjContourSoft)"
-        strokeWidth="0.85"
-      />
-      <path
-        d="M286 160 C 344 188, 396 196, 458 176"
+        d="M170 -18 C 254 96, 352 138, 460 120"
         stroke="url(#sjContourSoft)"
         strokeWidth="0.8"
       />
 
-      {/* Left flank gentle contour waves */}
+      {/* Left flank gentle elevation waves */}
       <path
-        d="M-24 148 C 36 164, 72 214, 52 276 C 34 330, -8 358, -28 386"
+        d="M-24 148 C 36 164, 70 214, 50 276 C 32 330, -8 358, -28 386"
         stroke="url(#sjContourSoft)"
         strokeWidth="0.95"
       />
       <path
-        d="M-24 180 C 24 196, 48 234, 30 282 C 16 320, -14 344, -28 364"
+        d="M-24 180 C 24 196, 46 234, 28 282 C 14 320, -14 344, -28 364"
         stroke="url(#sjContourSoft)"
         strokeWidth="0.8"
       />
 
       {/* Signature flowing organic travel route curve */}
       <path
-        d="M-16 248 C 84 184, 174 218, 258 156 C 328 104, 382 118, 456 84"
+        d="M-16 244 C 84 180, 174 214, 258 152 C 328 100, 382 114, 456 80"
         stroke="url(#sjGoldStroke)"
-        strokeWidth="1.25"
+        strokeWidth="1.2"
         strokeLinecap="round"
       />
       <path
-        d="M-12 260 C 90 198, 178 232, 264 170 C 334 118, 386 130, 456 98"
+        d="M-12 256 C 90 194, 178 228, 264 166 C 334 114, 386 126, 456 94"
         stroke="url(#sjGoldStroke)"
-        strokeWidth="0.8"
+        strokeWidth="0.75"
         strokeDasharray="3 6"
         strokeLinecap="round"
-        opacity="0.7"
+        opacity="0.68"
       />
 
-      {/* Minimal waypoint accents along the route */}
-      <circle cx="88" cy="206" r="2.2" fill="#F5DE91" opacity="0.55" />
-      <circle cx="338" cy="119" r="2.6" fill="#D4AF37" opacity="0.6" />
-      <circle cx="338" cy="119" r="6" stroke="#F5DE91" strokeWidth="0.7" opacity="0.28" />
+      {/* Minimal route waypoint markers */}
+      <circle cx="88" cy="202" r="2.1" fill="#F5DE91" opacity="0.52" />
+      <circle cx="338" cy="115" r="2.5" fill="#D4AF37" opacity="0.58" />
+      <circle cx="338" cy="115" r="6" stroke="#F5DE91" strokeWidth="0.7" opacity="0.26" />
 
-      {/* Distant mountain-inspired ridge silhouettes across lower horizon */}
+      {/* Subtle golden morning horizon mist over Bromo & Ijen silhouettes */}
+      <rect x="0" y="610" width="440" height="290" fill="url(#sjSunriseGlow)" />
+
+      {/* Mount Bromo caldera + symmetrical Mount Batok peak + distant Semeru ridge */}
       <path
-        d="M-10 730 L64 676 Q84 662 104 678 L168 724 L234 664 Q256 644 278 662 L352 722 L408 686 Q426 676 450 692 L450 890 L-10 890 Z"
-        fill="url(#sjMountainBack)"
+        d="M-10 760 L48 726 Q66 716 84 726 L124 748 L174 688 Q186 675 198 688 L234 732 L262 718 Q284 708 302 722 L336 742 L386 696 Q400 684 414 696 L454 734 L454 900 L-10 900 Z"
+        fill="url(#sjBromoBack)"
       />
+      {/* Delicate gold elevation line along Bromo & Batok ridge */}
       <path
-        d="M-10 762 Q48 732 106 756 T230 742 T364 758 T452 738 L452 890 L-10 890 Z"
-        fill="url(#sjMountainFront)"
-      />
-      {/* Delicate gold ridge line tracing the mountain contour */}
-      <path
-        d="M-10 730 L64 676 Q84 662 104 678 L168 724 L234 664 Q256 644 278 662 L352 722 L408 686 Q426 676 450 692"
+        d="M-10 760 L48 726 Q66 716 84 726 L124 748 L174 688 Q186 675 198 688 L234 732 L262 718 Q284 708 302 722 L336 742 L386 696 Q400 684 414 696 L454 734"
         stroke="#D4AF37"
         strokeWidth="0.75"
+        opacity="0.24"
+      />
+
+      {/* Foreground Kawah Ijen crater basin curve & serene valley contour */}
+      <path
+        d="M-10 792 Q54 758 118 778 Q174 796 228 772 Q294 744 358 776 Q404 798 454 770 L454 900 L-10 900 Z"
+        fill="url(#sjIjenFront)"
+      />
+      {/* Fine crater mist arc hinting at Ijen crater serenity */}
+      <path
+        d="M148 784 Q188 796 226 782"
+        stroke="#F5DE91"
+        strokeWidth="0.7"
+        strokeDasharray="2 4"
         opacity="0.22"
       />
     </svg>
@@ -120,10 +133,9 @@ export const SmartTechDecor = ({ isActive }) => (
     className={`dbc-decor dbc-decor--tech ${isActive ? "is-active" : ""}`}
     aria-hidden="true"
   >
-    {/* Fine architectural grid + minimal circuit pathways + data-flow curves */}
     <svg
       className="dbc-decor-svg"
-      viewBox="0 0 440 880"
+      viewBox="0 0 440 900"
       fill="none"
       preserveAspectRatio="xMidYMin slice"
     >
@@ -143,22 +155,22 @@ export const SmartTechDecor = ({ isActive }) => (
           />
         </pattern>
         <radialGradient id="stGridMaskGrad" cx="50%" cy="22%" r="58%">
-          <stop offset="0%" stopColor="white" stopOpacity="0.95" />
-          <stop offset="65%" stopColor="white" stopOpacity="0.28" />
+          <stop offset="0%" stopColor="white" stopOpacity="0.92" />
+          <stop offset="65%" stopColor="white" stopOpacity="0.26" />
           <stop offset="100%" stopColor="white" stopOpacity="0" />
         </radialGradient>
         <mask id="stGridMask">
-          <rect width="440" height="880" fill="url(#stGridMaskGrad)" />
+          <rect width="440" height="900" fill="url(#stGridMaskGrad)" />
         </mask>
         <linearGradient id="stCircuitCyan" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#42C8F5" stopOpacity="0.58" />
-          <stop offset="55%" stopColor="#1769D2" stopOpacity="0.34" />
+          <stop offset="0%" stopColor="#42C8F5" stopOpacity="0.54" />
+          <stop offset="55%" stopColor="#1769D2" stopOpacity="0.32" />
           <stop offset="100%" stopColor="#1769D2" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="stDataCurve" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#1769D2" stopOpacity="0" />
-          <stop offset="35%" stopColor="#42C8F5" stopOpacity="0.34" />
-          <stop offset="70%" stopColor="#1769D2" stopOpacity="0.28" />
+          <stop offset="35%" stopColor="#42C8F5" stopOpacity="0.32" />
+          <stop offset="70%" stopColor="#1769D2" stopOpacity="0.26" />
           <stop offset="100%" stopColor="#42C8F5" stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -173,66 +185,66 @@ export const SmartTechDecor = ({ isActive }) => (
 
       {/* Top-right minimal orthogonal circuit pathways */}
       <path
-        d="M446 66 L372 66 L342 96 L342 152 L318 176"
+        d="M446 64 L372 64 L342 94 L342 150 L318 174"
         stroke="url(#stCircuitCyan)"
-        strokeWidth="1.15"
+        strokeWidth="1.1"
         strokeLinecap="square"
       />
       <path
-        d="M446 86 L388 86 L364 110 L364 184 L388 208 L446 208"
+        d="M446 84 L388 84 L364 108 L364 182 L388 206 L446 206"
         stroke="url(#stCircuitCyan)"
-        strokeWidth="0.85"
-        opacity="0.72"
+        strokeWidth="0.82"
+        opacity="0.7"
       />
-      <circle cx="318" cy="176" r="2.6" fill="#42C8F5" opacity="0.7" />
-      <circle cx="318" cy="176" r="6" stroke="#42C8F5" strokeWidth="0.75" opacity="0.32" />
-      <circle cx="342" cy="96" r="2" fill="#1769D2" opacity="0.8" />
+      <circle cx="318" cy="174" r="2.5" fill="#42C8F5" opacity="0.68" />
+      <circle cx="318" cy="174" r="6" stroke="#42C8F5" strokeWidth="0.75" opacity="0.3" />
+      <circle cx="342" cy="94" r="2" fill="#1769D2" opacity="0.78" />
 
       {/* Left flank minimal digital connection lines */}
       <path
-        d="M-6 138 L44 138 L72 166 L72 224 L46 250 L-6 250"
+        d="M-6 136 L44 136 L72 164 L72 222 L46 248 L-6 248"
         stroke="url(#stCircuitCyan)"
-        strokeWidth="1"
-        opacity="0.65"
+        strokeWidth="0.95"
+        opacity="0.62"
       />
       <path
-        d="M-6 156 L34 156 L54 176 L54 206"
+        d="M-6 154 L34 154 L54 174 L54 204"
         stroke="#42C8F5"
-        strokeWidth="0.8"
-        opacity="0.28"
+        strokeWidth="0.78"
+        opacity="0.26"
       />
-      <circle cx="54" cy="206" r="2.2" fill="#42C8F5" opacity="0.6" />
-      <circle cx="72" cy="166" r="2" fill="#1769D2" opacity="0.75" />
+      <circle cx="54" cy="204" r="2.1" fill="#42C8F5" opacity="0.58" />
+      <circle cx="72" cy="164" r="2" fill="#1769D2" opacity="0.72" />
 
       {/* Subtle geometric data-flow curves sweeping behind lower card */}
       <path
-        d="M-10 694 C 95 660, 185 732, 295 696 C 358 676, 402 684, 450 664"
+        d="M-10 714 C 95 680, 185 752, 295 716 C 358 696, 402 704, 450 684"
         stroke="url(#stDataCurve)"
-        strokeWidth="1.1"
+        strokeWidth="1.05"
       />
       <path
-        d="M-10 718 C 110 688, 200 756, 315 718 C 372 698, 412 704, 450 686"
+        d="M-10 738 C 110 708, 200 776, 315 738 C 372 718, 412 724, 450 706"
         stroke="url(#stDataCurve)"
-        strokeWidth="0.8"
+        strokeWidth="0.78"
         strokeDasharray="4 6"
       />
 
       {/* Lower-right subtle network constellation */}
       <path
-        d="M346 774 L384 748 L428 764"
+        d="M346 794 L384 768 L428 784"
         stroke="#42C8F5"
         strokeWidth="0.8"
-        opacity="0.24"
+        opacity="0.22"
       />
       <path
-        d="M384 748 L398 798 L346 774"
+        d="M384 768 L398 818 L346 794"
         stroke="#1769D2"
         strokeWidth="0.8"
-        opacity="0.28"
+        opacity="0.26"
       />
-      <circle cx="346" cy="774" r="2.2" fill="#42C8F5" opacity="0.45" />
-      <circle cx="384" cy="748" r="2.6" fill="#42C8F5" opacity="0.55" />
-      <circle cx="398" cy="798" r="2" fill="#1769D2" opacity="0.5" />
+      <circle cx="346" cy="794" r="2.1" fill="#42C8F5" opacity="0.44" />
+      <circle cx="384" cy="768" r="2.5" fill="#42C8F5" opacity="0.52" />
+      <circle cx="398" cy="818" r="2" fill="#1769D2" opacity="0.48" />
     </svg>
   </div>
 );
@@ -264,7 +276,7 @@ export const PortraitHaloAccent = ({ themeKey }) => {
           r="79"
           stroke="#1769D2"
           strokeWidth="0.75"
-          opacity="0.35"
+          opacity="0.34"
         />
         <circle cx="175" cy="90" r="2.4" fill="#42C8F5" opacity="0.75" />
         <circle cx="5" cy="90" r="2.4" fill="#42C8F5" opacity="0.75" />

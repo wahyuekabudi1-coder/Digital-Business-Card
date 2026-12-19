@@ -46,20 +46,28 @@ export const EXECUTIVE_PROFILES = [
       "Kontak Wahyu Eka Budi Tania berhasil diunduh! Siap disimpan ke HP.",
     contactLinks: [
       {
-        key: "website",
-        icon: "globe",
-        variant: "website",
-        title: "Visit Website",
-        subtitle: "www.smartjourney.id",
-        href: "https://www.smartjourney.id",
-      },
-      {
         key: "whatsapp",
         icon: "whatsapp",
         variant: "whatsapp",
         title: "WhatsApp",
         subtitle: "+62 852-1234-7289 · Chat on WhatsApp",
         href: `https://wa.me/6285212347289?text=${smartJourneyWhatsappText}`,
+      },
+      {
+        key: "email",
+        icon: "email",
+        variant: "email",
+        title: "Email",
+        subtitle: "info@sawahjayatrans.com",
+        href: "mailto:info@sawahjayatrans.com",
+      },
+      {
+        key: "website",
+        icon: "globe",
+        variant: "website",
+        title: "Visit Website",
+        subtitle: "www.smartjourney.id",
+        href: "https://www.smartjourney.id",
       },
       {
         key: "wechat",
@@ -71,14 +79,6 @@ export const EXECUTIVE_PROFILES = [
         modalType: "wechat",
         wechatId: "SJTRANS",
         wechatQr: wechatQrImg,
-      },
-      {
-        key: "email",
-        icon: "email",
-        variant: "email",
-        title: "Email",
-        subtitle: "info@sawahjayatrans.com",
-        href: "mailto:info@sawahjayatrans.com",
       },
       {
         key: "location",

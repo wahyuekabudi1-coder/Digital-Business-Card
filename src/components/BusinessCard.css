@@ -1,18 +1,18 @@
 /* ==========================================================================
    Smart Journey × Smart Tech Digital Indonesia
-   Studio-Grade Dual Executive Digital Business Card
-   Clean Editorial Composition · Distinct Dual Brand Identity System
+   3D Rotating Vertical Cylinder — Dual Executive Digital Business Card
    ========================================================================== */
 
-/* ---- Profile 01: Smart Journey — Premium Nature Travel ---- */
-.dbc-stage {
+/* ---- Profile 01 Theme Tokens: Smart Journey (Emerald & Gold) ---- */
+.dbc-stage,
+.dbc-theme--smart-journey {
   --accent: #d4af37;
   --accent-soft: #f5de91;
   --accent-line: rgba(212, 175, 55, 0.34);
   --accent-line-subtle: rgba(212, 175, 55, 0.16);
   --text-main: #ffffff;
   --text-body: rgba(235, 244, 240, 0.88);
-  --text-muted: rgba(196, 217, 207, 0.72);
+  --text-muted: rgba(196, 217, 207, 0.74);
   --portrait-ring: linear-gradient(145deg, #f5de91 0%, #d4af37 52%, #8e6c1c 100%);
   --portrait-shadow: 0 14px 34px rgba(3, 14, 10, 0.48);
   --cta-bg: linear-gradient(135deg, #f5de91 0%, #d4af37 58%, #b68e23 100%);
@@ -23,40 +23,29 @@
   --directory-border: rgba(212, 175, 55, 0.22);
   --directory-divider: rgba(245, 222, 145, 0.11);
   --row-hover: rgba(245, 222, 145, 0.06);
-  --icon-surface: rgba(49, 91, 79, 0.32);
+  --icon-surface: rgba(49, 91, 79, 0.34);
   --icon-border: rgba(212, 175, 55, 0.38);
   --icon-color: #f5de91;
   --dot-idle: rgba(245, 222, 145, 0.28);
   --dot-active: #f5de91;
-  --control-surface: rgba(11, 33, 27, 0.46);
-  --control-border: rgba(212, 175, 55, 0.22);
-  --card-border: rgba(212, 175, 55, 0.22);
+  --control-surface: rgba(11, 33, 27, 0.54);
+  --control-border: rgba(212, 175, 55, 0.24);
+  --card-border: rgba(212, 175, 55, 0.24);
+  --floor-glow: rgba(49, 91, 79, 0.35);
   --toast-bg: rgba(11, 33, 27, 0.96);
   --toast-border: rgba(212, 175, 55, 0.5);
   --toast-icon: #4ade80;
-
-  position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
-  width: 100%;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  background: #071914;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
-  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---- Profile 02: Smart Tech Digital Indonesia — Modern Digital Technology ---- */
-.dbc-stage.dbc-theme--smart-tech {
+/* ---- Profile 02 Theme Tokens: Smart Tech (Deep Navy & Electric Cyan) ---- */
+.dbc-theme--smart-tech {
   --accent: #1769d2;
   --accent-soft: #42c8f5;
   --accent-line: rgba(66, 200, 245, 0.34);
-  --accent-line-subtle: rgba(66, 200, 245, 0.14);
+  --accent-line-subtle: rgba(66, 200, 245, 0.15);
   --text-main: #ffffff;
   --text-body: rgba(221, 236, 252, 0.88);
-  --text-muted: rgba(164, 194, 226, 0.72);
+  --text-muted: rgba(164, 194, 226, 0.74);
   --portrait-ring: linear-gradient(145deg, #42c8f5 0%, #1769d2 55%, #0c336b 100%);
   --portrait-shadow: 0 14px 34px rgba(3, 10, 24, 0.55);
   --cta-bg: linear-gradient(135deg, #2780ea 0%, #1769d2 58%, #104ea0 100%);
@@ -67,29 +56,48 @@
   --directory-border: rgba(66, 200, 245, 0.2);
   --directory-divider: rgba(66, 200, 245, 0.11);
   --row-hover: rgba(66, 200, 245, 0.06);
-  --icon-surface: rgba(23, 105, 210, 0.22);
+  --icon-surface: rgba(23, 105, 210, 0.24);
   --icon-border: rgba(66, 200, 245, 0.34);
   --icon-color: #42c8f5;
   --dot-idle: rgba(130, 212, 248, 0.26);
   --dot-active: #42c8f5;
-  --control-surface: rgba(6, 18, 38, 0.54);
-  --control-border: rgba(66, 200, 245, 0.22);
-  --card-border: rgba(66, 200, 245, 0.2);
+  --control-surface: rgba(6, 18, 38, 0.6);
+  --control-border: rgba(66, 200, 245, 0.24);
+  --card-border: rgba(66, 200, 245, 0.22);
+  --floor-glow: rgba(23, 105, 210, 0.34);
   --toast-bg: rgba(7, 27, 56, 0.96);
   --toast-border: rgba(66, 200, 245, 0.48);
   --toast-icon: #42c8f5;
+}
 
+/* ---- Stage Container ---- */
+.dbc-stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.2vh, 24px) clamp(10px, 3vw, 24px) clamp(20px, 3vh, 32px);
+  background: #061712;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dbc-stage.dbc-theme--smart-tech {
   background: #040d1d;
 }
 
-/* ---- Smooth GPU-Composited Ambient Stage Backdrops ---- */
+/* ---- Smooth GPU-Composited Ambient Stage Lighting ---- */
 .dbc-stage-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dbc-stage-bg.is-active {
@@ -98,124 +106,95 @@
 
 .dbc-stage-bg--journey {
   background:
-    radial-gradient(62% 52% at 50% 12%, rgba(49, 91, 79, 0.38) 0%, rgba(11, 33, 27, 0) 70%),
-    linear-gradient(180deg, #0a1f19 0%, #05120e 100%);
+    radial-gradient(66% 52% at 50% 10%, rgba(49, 91, 79, 0.4) 0%, rgba(11, 33, 27, 0) 72%),
+    radial-gradient(50% 40% at 50% 94%, rgba(212, 175, 55, 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #0a1f19 0%, #05110d 100%);
 }
 
 .dbc-stage-bg--tech {
   background:
-    radial-gradient(62% 52% at 50% 12%, rgba(23, 105, 210, 0.24) 0%, rgba(6, 18, 38, 0) 70%),
+    radial-gradient(66% 52% at 50% 10%, rgba(23, 105, 210, 0.28) 0%, rgba(6, 18, 38, 0) 72%),
+    radial-gradient(50% 40% at 50% 94%, rgba(66, 200, 245, 0.08) 0%, transparent 70%),
     linear-gradient(180deg, #06152d 0%, #030a18 100%);
 }
 
-/* ---- Card Container ---- */
-.dbc-card {
+/* ---- Layout Shell ---- */
+.cyl-layout-shell {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 436px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
+  max-width: 580px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(16px, 2.6vh, 24px) clamp(18px, 5vw, 28px) clamp(16px, 2.2vh, 22px);
-  color: var(--text-main);
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
+  gap: 12px;
 }
 
-.dbc-card.is-dragging {
-  cursor: grabbing;
-}
-
-/* ---- Dual Brand Card Canvas Backdrops ---- */
-.dbc-card-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.dbc-card-bg.is-active {
-  opacity: 1;
-}
-
-.dbc-card-bg--journey {
-  background:
-    radial-gradient(115% 48% at 50% 16%, rgba(68, 122, 104, 0.46) 0%, rgba(49, 91, 79, 0.22) 44%, rgba(11, 33, 27, 0) 78%),
-    radial-gradient(80% 42% at 14% 88%, rgba(49, 91, 79, 0.22) 0%, rgba(11, 33, 27, 0) 72%),
-    linear-gradient(168deg, #315b4f 0%, #173a30 42%, #0b211b 100%);
-}
-
-.dbc-card-bg--tech {
-  background:
-    radial-gradient(115% 48% at 50% 14%, rgba(23, 105, 210, 0.26) 0%, rgba(12, 42, 86, 0.34) 44%, rgba(6, 18, 38, 0) 78%),
-    radial-gradient(75% 40% at 86% 86%, rgba(66, 200, 245, 0.1) 0%, rgba(6, 18, 38, 0) 70%),
-    linear-gradient(168deg, #0b2449 0%, #071b38 46%, #061226 100%);
-}
-
-/* ---- Brand-Exclusive Decorative Stripping Layers ---- */
-.dbc-decor {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.dbc-decor.is-active {
-  opacity: 1;
-}
-
-.dbc-decor-svg {
+/* ---- Stationary Minimalist Cylinder Controller HUD ---- */
+.cyl-hud {
   width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* ---- Minimalist Editorial Top Switcher Bar ---- */
-.dbc-topbar {
-  position: relative;
-  z-index: 4;
-  width: 100%;
+  max-width: 416px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: clamp(12px, 1.8vh, 16px);
-  margin-bottom: clamp(10px, 1.4vh, 14px);
-  border-bottom: 1px solid var(--accent-line-subtle);
+  padding: 6px 8px 6px 14px;
+  border-radius: 9999px;
+  background: var(--control-surface);
+  border: 1px solid var(--control-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.6s ease, border-color 0.6s ease;
 }
 
-.dbc-index-readout {
+.cyl-hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cyl-hud-index {
   display: inline-flex;
   align-items: baseline;
-  gap: 5px;
-  font-size: 12px;
+  gap: 3px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
-.dbc-index-current {
+.cyl-hud-current {
   color: var(--accent-soft);
-  transition: color 0.35s ease;
+  transition: color 0.45s ease;
 }
 
-.dbc-index-slash {
+.cyl-hud-slash {
   opacity: 0.42;
 }
 
-.dbc-topbar-controls {
+.cyl-hud-sep {
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+
+.cyl-hud-brand {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cyl-hud-controls {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .dbc-nav-icon-btn {
@@ -234,7 +213,7 @@
 
 .dbc-nav-icon-btn:hover {
   color: var(--accent-soft);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   border-color: var(--control-border);
 }
 
@@ -253,7 +232,7 @@
   border-radius: 9999px;
   background: var(--dot-idle);
   cursor: pointer;
-  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s ease;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
 }
 
 .dbc-dot.is-active {
@@ -261,7 +240,6 @@
   background: var(--dot-active);
 }
 
-/* Focus visibility across all interactive controls */
 .dbc-nav-icon-btn:focus-visible,
 .dbc-dot:focus-visible,
 .dbc-side-nav:focus-visible,
@@ -273,32 +251,340 @@
   outline-offset: 2px;
 }
 
-/* ---- Desktop Flanking Arrows ---- */
+/* ---- Stage Row (Flanking Desktop Arrows + Central 3D Cylinder) ---- */
+.cyl-stage-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
 .dbc-side-nav {
   display: none;
 }
 
-/* ---- Horizontal Slide Track ---- */
-.dbc-slide-track {
+/* ==========================================================================
+   TRUE 3D VERTICAL ROTATING CYLINDER ENGINE
+   ========================================================================== */
+
+.cyl-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 416px;
+  perspective: 1650px;
+  perspective-origin: 50% 42%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.cyl-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.cyl-rotor {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cyl-rotor.is-dragging {
+  transition: none;
+}
+
+/* ---- Cylinder Front & Back Curved Faces ---- */
+.cyl-face {
+  width: 100%;
+  min-height: min(820px, calc(100dvh - 104px));
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(22px, 3vh, 30px) clamp(18px, 4.8vw, 28px) clamp(18px, 2.4vh, 24px);
+  color: var(--text-main);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.56);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cyl-face--front {
+  position: relative;
+  transform: rotateY(0deg) translateZ(var(--cyl-depth));
+}
+
+.cyl-face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(var(--cyl-depth));
+}
+
+.cyl-face.is-front {
+  pointer-events: auto;
+}
+
+.cyl-face.is-rear {
+  pointer-events: none;
+}
+
+/* ---- Subtle Cylindrical Surface Lighting & Specular Wrap ---- */
+.cyl-curvature-light {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.cyl-curvature-light--journey {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 12, 9, 0.28) 0%,
+      rgba(245, 222, 145, 0.04) 16%,
+      rgba(255, 255, 255, 0.045) 36%,
+      rgba(255, 255, 255, 0) 56%,
+      rgba(3, 12, 9, 0.12) 86%,
+      rgba(2, 10, 7, 0.34) 100%
+    );
+  box-shadow:
+    inset 1px 0 0 rgba(245, 222, 145, 0.16),
+    inset -1px 0 0 rgba(245, 222, 145, 0.12);
+}
+
+.cyl-curvature-light--tech {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(2, 8, 20, 0.3) 0%,
+      rgba(66, 200, 245, 0.045) 16%,
+      rgba(255, 255, 255, 0.045) 36%,
+      rgba(255, 255, 255, 0) 56%,
+      rgba(2, 8, 20, 0.14) 86%,
+      rgba(2, 7, 18, 0.36) 100%
+    );
+  box-shadow:
+    inset 1px 0 0 rgba(66, 200, 245, 0.16),
+    inset -1px 0 0 rgba(66, 200, 245, 0.12);
+}
+
+/* ---- Top Cylindrical Rim Highlight ---- */
+.cyl-rim-top {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+
+.cyl-rim-top--journey {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 222, 145, 0.48) 50%,
+    transparent 100%
+  );
+}
+
+.cyl-rim-top--tech {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(66, 200, 245, 0.52) 50%,
+    transparent 100%
+  );
+}
+
+/* ---- Seamless 3D Curved Transition Spines (±90deg) ---- */
+.cyl-spine {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  width: calc(var(--cyl-depth) * 2);
+  margin-left: calc(var(--cyl-depth) * -1);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+}
+
+.cyl-spine--right {
+  transform: rotateY(90deg) translateZ(calc(var(--cyl-w) / 2));
+  background: linear-gradient(
+    90deg,
+    #113229 0%,
+    #1d453a 22%,
+    #0e2634 50%,
+    #0a2145 78%,
+    #071833 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cyl-spine--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--cyl-w) / 2));
+  background: linear-gradient(
+    90deg,
+    #071833 0%,
+    #0a2145 22%,
+    #0e2634 50%,
+    #1d453a 78%,
+    #113229 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cyl-spine-seam {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(245, 222, 145, 0.35) 28%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(66, 200, 245, 0.38) 72%,
+    transparent 100%
+  );
+}
+
+.cyl-spine-label {
+  position: relative;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+}
+
+/* ---- Grounded Elliptical Floor Shadow Under 3D Cylinder ---- */
+.cyl-floor-shadow {
+  width: 78%;
+  height: 22px;
+  margin: 14px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.62) 0%,
+    var(--floor-glow) 46%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  opacity: 0.85;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.cyl-floor-shadow.is-turning {
+  transform: scaleX(0.84) scaleY(1.18);
+  opacity: 0.64;
+}
+
+/* ---- Reduced-Motion / Non-3D Fallback Card ---- */
+.cyl-fallback-card {
+  position: relative;
+  width: 100%;
+  max-width: 416px;
+  min-height: min(820px, calc(100dvh - 104px));
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(22px, 3vh, 30px) clamp(18px, 4.8vw, 28px) clamp(18px, 2.4vh, 24px);
+  color: var(--text-main);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.56);
+}
+
+.dbc-slide-panel {
   position: relative;
   z-index: 3;
   width: 100%;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  will-change: transform;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dbc-slide-panel {
-  width: 100%;
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  will-change: transform, opacity;
+/* ==========================================================================
+   DUAL BRAND CANVAS BACKDROPS & DECORATIVE STRIPPING
+   ========================================================================== */
+
+.dbc-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
+
+.dbc-card-bg.is-active {
+  opacity: 1;
+}
+
+.dbc-card-bg--journey {
+  background:
+    radial-gradient(112% 48% at 50% 15%, rgba(68, 122, 104, 0.46) 0%, rgba(49, 91, 79, 0.22) 44%, rgba(11, 33, 27, 0) 78%),
+    radial-gradient(80% 42% at 14% 88%, rgba(49, 91, 79, 0.22) 0%, rgba(11, 33, 27, 0) 72%),
+    linear-gradient(168deg, #315b4f 0%, #173a30 42%, #0b211b 100%);
+}
+
+.dbc-card-bg--tech {
+  background:
+    radial-gradient(112% 48% at 50% 14%, rgba(23, 105, 210, 0.28) 0%, rgba(12, 42, 86, 0.34) 44%, rgba(6, 18, 38, 0) 78%),
+    radial-gradient(75% 40% at 86% 86%, rgba(66, 200, 245, 0.1) 0%, rgba(6, 18, 38, 0) 70%),
+    linear-gradient(168deg, #0b2449 0%, #071b38 46%, #061226 100%);
+}
+
+.dbc-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.48s ease;
+}
+
+.dbc-decor.is-active {
+  opacity: 1;
+}
+
+.dbc-decor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   EXECUTIVE PROFILE CONTENT (EDITORIAL CARD COMPOSITION)
+   ========================================================================== */
 
 .dbc-profile-body {
+  position: relative;
+  z-index: 3;
   width: 100%;
   flex: 1 1 auto;
   display: flex;
@@ -316,29 +602,26 @@
 }
 
 .dbc-logo-tile {
-  width: clamp(46px, 6.2vh, 54px);
-  height: clamp(46px, 6.2vh, 54px);
+  width: clamp(46px, 6vh, 52px);
+  height: clamp(46px, 6vh, 52px);
   border-radius: 14px;
   padding: 7px;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Warm-ivory architectural mount preserves original emerald Smart Journey logo with high contrast */
 .dbc-logo-tile--ivory {
   background: #fbf9f4;
   border: 1px solid rgba(212, 175, 55, 0.55);
   box-shadow: 0 6px 18px rgba(4, 16, 12, 0.32);
 }
 
-/* Deep midnight-navy mount showcases original silver-white Smart Tech logo cleanly */
 .dbc-logo-tile--navy {
-  background: rgba(8, 26, 56, 0.82);
-  border: 1px solid rgba(66, 200, 245, 0.3);
-  box-shadow: 0 6px 18px rgba(3, 10, 24, 0.38);
+  background: rgba(8, 26, 56, 0.86);
+  border: 1px solid rgba(66, 200, 245, 0.32);
+  box-shadow: 0 6px 18px rgba(3, 10, 24, 0.4);
 }
 
 .dbc-logo-img {
@@ -356,7 +639,7 @@
 }
 
 .dbc-brand-name {
-  font-size: clamp(19px, 2.7vh, 23px);
+  font-size: clamp(19px, 2.6vh, 22.5px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.08;
@@ -365,13 +648,13 @@
 
 .dbc-brand-tagline {
   margin-top: 3px;
-  font-size: clamp(12px, 1.55vh, 13.5px);
+  font-size: clamp(12px, 1.5vh, 13.5px);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--accent-soft);
 }
 
-/* ---- 2. Unboxed Editorial Digital Business Card Kicker ---- */
+/* ---- 2. Digital Business Card Badge ---- */
 .dbc-kicker {
   display: inline-flex;
   align-items: center;
@@ -393,12 +676,12 @@
   color: var(--accent-soft);
 }
 
-/* ---- 3. Executive Portrait Hero Anchor (Fixed square geometry — zero CLS) ---- */
+/* ---- 3. Executive Portrait Hero ---- */
 .dbc-portrait-stage {
   position: relative;
-  margin-top: clamp(12px, 1.9vh, 18px);
-  width: clamp(144px, 19vh, 168px);
-  height: clamp(144px, 19vh, 168px);
+  margin-top: clamp(12px, 1.8vh, 16px);
+  width: clamp(140px, 18.5vh, 164px);
+  height: clamp(140px, 18.5vh, 164px);
   display: grid;
   place-items: center;
 }
@@ -414,8 +697,8 @@
 .dbc-portrait-ring {
   position: relative;
   z-index: 1;
-  width: clamp(122px, 16.2vh, 142px);
-  height: clamp(122px, 16.2vh, 142px);
+  width: clamp(118px, 15.8vh, 138px);
+  height: clamp(118px, 15.8vh, 138px);
   border-radius: 50%;
   padding: 3px;
   background: var(--portrait-ring);
@@ -462,12 +745,12 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-top: clamp(10px, 1.6vh, 14px);
+  margin-top: clamp(10px, 1.5vh, 14px);
 }
 
 .dbc-name {
   margin: 0;
-  font-size: clamp(24px, 6.4vw, 29px);
+  font-size: clamp(23px, 6.2vw, 28px);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -476,18 +759,18 @@
 }
 
 .dbc-position {
-  margin: 6px 0 0;
-  font-size: clamp(14px, 1.85vh, 16.5px);
+  margin: 5px 0 0;
+  font-size: clamp(14px, 1.8vh, 16px);
   font-weight: 600;
   letter-spacing: 0.025em;
   color: var(--accent-soft);
 }
 
 .dbc-description {
-  margin: clamp(10px, 1.5vh, 13px) auto 0;
-  max-width: 344px;
-  font-size: clamp(13.5px, 1.75vh, 14.5px);
-  line-height: 1.6;
+  margin: clamp(9px, 1.4vh, 12px) auto 0;
+  max-width: 336px;
+  font-size: clamp(13px, 1.7vh, 14.5px);
+  line-height: 1.58;
   font-weight: 400;
   color: var(--text-body);
 }
@@ -495,17 +778,17 @@
 /* ---- 7. Primary Save Contact CTA ---- */
 .dbc-cta-wrap {
   width: 100%;
-  margin-top: clamp(16px, 2.2vh, 20px);
+  margin-top: clamp(14px, 2vh, 18px);
 }
 
 .dbc-cta-btn {
   width: 100%;
-  min-height: 48px;
+  min-height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 12px 20px;
+  padding: 11px 20px;
   border: none;
   border-radius: 14px;
   background: var(--cta-bg);
@@ -515,8 +798,7 @@
   letter-spacing: 0.015em;
   cursor: pointer;
   box-shadow: var(--cta-shadow);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
 }
 
 .dbc-cta-btn:hover {
@@ -529,30 +811,29 @@
 }
 
 .dbc-cta-icon {
-  font-size: 15.5px;
+  font-size: 15px;
 }
 
-/* ---- 8–12. Unified Architectural Contact Directory ---- */
+/* ---- 8–11. Unified Architectural Contact Directory ---- */
 .dbc-directory {
   width: 100%;
-  margin-top: clamp(14px, 2vh, 18px);
-  border-radius: 20px;
+  margin-top: clamp(13px, 1.8vh, 16px);
+  border-radius: 18px;
   background: var(--directory-bg);
   border: 1px solid var(--directory-border);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   overflow: hidden;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
 .dbc-contact-row {
   position: relative;
   width: 100%;
-  min-height: 60px;
+  min-height: 56px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 16px;
+  gap: 13px;
+  padding: 11px 15px;
   background: transparent;
   border: none;
   text-align: left;
@@ -565,8 +846,8 @@
 .dbc-contact-row:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 72px;
-  right: 16px;
+  left: 68px;
+  right: 15px;
   bottom: 0;
   height: 1px;
   background: var(--directory-divider);
@@ -578,12 +859,12 @@
 
 .dbc-contact-icon {
   flex: 0 0 auto;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 18px;
+  font-size: 17px;
   color: var(--icon-color);
   background: var(--icon-surface);
   border: 1px solid var(--icon-border);
@@ -604,14 +885,14 @@
 }
 
 .dbc-contact-title {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--text-main);
 }
 
 .dbc-contact-sub {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
   color: var(--text-muted);
@@ -620,7 +901,7 @@
 
 .dbc-contact-arrow {
   flex: 0 0 auto;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--icon-color);
   opacity: 0.72;
   transition: transform 0.18s ease, opacity 0.18s ease;
@@ -631,17 +912,17 @@
   opacity: 1;
 }
 
-/* ---- 13 & 14. Social Media & Accepted Payment Methods ---- */
+/* ---- 12. Social Media & Payments ---- */
 .dbc-section {
   width: 100%;
-  margin-top: clamp(16px, 2.2vh, 22px);
+  margin-top: clamp(14px, 2vh, 18px);
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .dbc-section--payments {
-  margin-top: clamp(14px, 2vh, 18px);
+  margin-top: clamp(12px, 1.7vh, 16px);
 }
 
 .dbc-section-label {
@@ -649,7 +930,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -657,29 +938,29 @@
 }
 
 .dbc-section-rule {
-  width: 28px;
+  width: 26px;
   height: 1px;
   background: var(--accent-line);
 }
 
 .dbc-socials {
-  margin-top: 12px;
+  margin-top: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 15px;
 }
 
 .dbc-social-btn {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: var(--icon-color);
   background: var(--directory-bg);
   border: 1px solid var(--icon-border);
-  font-size: 19px;
+  font-size: 18px;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
@@ -692,7 +973,7 @@
 }
 
 .dbc-xhs-text {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: -0.04em;
   color: inherit;
@@ -700,34 +981,34 @@
 
 .dbc-payments {
   width: 100%;
-  margin-top: 10px;
+  margin-top: 9px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
 }
 
 .dbc-pay-chip {
-  height: 28px;
-  min-width: 48px;
-  padding: 0 8px;
+  height: 26px;
+  min-width: 46px;
+  padding: 0 7px;
   background: rgba(255, 255, 255, 0.96);
-  border-radius: 7px;
+  border-radius: 6px;
   display: grid;
   place-items: center;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .pm-svg {
-  height: 14px;
+  height: 13px;
   width: auto;
   max-width: 100%;
   display: block;
 }
 
-/* ---- Subtle Swipe Cue ---- */
+/* ---- Subtle Cylinder Rotate Cue ---- */
 .dbc-swipe-cue-wrap {
-  margin-top: clamp(16px, 2.2vh, 22px);
+  margin-top: clamp(14px, 2vh, 18px);
   display: flex;
   justify-content: center;
 }
@@ -735,44 +1016,46 @@
 .dbc-swipe-cue {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-height: 36px;
   padding: 6px 14px;
-  border: none;
+  border: 1px solid var(--accent-line-subtle);
   border-radius: 9999px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-muted);
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
-  transition: color 0.18s ease, background-color 0.18s ease;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .dbc-swipe-cue:hover {
   color: var(--accent-soft);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-line);
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.dbc-swipe-cue-arrow {
-  font-size: 9px;
-  opacity: 0.72;
+.dbc-swipe-cue-spin {
+  font-size: 10.5px;
+  color: var(--accent-soft);
+  opacity: 0.85;
 }
 
-/* ---- 15. Copyright Footer ---- */
+/* ---- 13. Copyright Footer ---- */
 .dbc-footer {
   width: 100%;
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .dbc-footer-rule {
   width: 100%;
-  max-width: 280px;
+  max-width: 260px;
   height: 1px;
   background: linear-gradient(
     90deg,
@@ -784,7 +1067,7 @@
 
 .dbc-copyright {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 1.4;
   color: var(--text-muted);
   text-align: center;
@@ -836,7 +1119,7 @@
   }
 }
 
-/* ---- WeChat Barcode Modal (Preserved & Harmonized) ---- */
+/* ---- WeChat Barcode Modal ---- */
 .sj-modal-overlay {
   position: fixed;
   inset: 0;
@@ -1062,26 +1345,11 @@
   transform: translateY(-1px);
 }
 
-/* ---- Tablet & Desktop Responsive Presentation ---- */
-@media (min-width: 480px) {
-  .dbc-stage {
-    align-items: center;
-    padding: 28px 20px;
-    gap: 24px;
-  }
-
-  .dbc-card {
-    min-height: min(860px, calc(100dvh - 56px));
-    border-radius: 28px;
-    border: 1px solid var(--card-border);
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58);
-  }
-}
-
+/* ---- Desktop Side Navigation Controls ---- */
 @media (min-width: 640px) {
   .dbc-side-nav {
     position: relative;
-    z-index: 3;
+    z-index: 4;
     display: grid;
     place-items: center;
     width: 48px;
@@ -1110,6 +1378,8 @@
 @media (prefers-reduced-motion: reduce) {
   .dbc-stage,
   .dbc-stage-bg,
+  .cyl-rotor,
+  .cyl-floor-shadow,
   .dbc-card-bg,
   .dbc-decor,
   .dbc-dot,

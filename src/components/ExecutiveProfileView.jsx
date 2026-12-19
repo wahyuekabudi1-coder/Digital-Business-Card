@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import {
   FaGlobe,
   FaWhatsapp,
@@ -10,9 +9,9 @@ import {
   FaTiktok,
   FaLinkedinIn,
   FaChevronRight,
-  FaChevronLeft,
   FaUserPlus,
   FaBriefcase,
+  FaSyncAlt,
 } from "react-icons/fa";
 import PaymentLogo from "./PaymentLogos.jsx";
 import { PortraitHaloAccent } from "./BrandDecorations.jsx";
@@ -36,26 +35,14 @@ const SOCIAL_ICONS = {
 const ExecutiveProfileView = ({
   profile,
   otherProfileName,
+  isActive,
   hasValidPortrait,
   onPortraitError,
   onSaveContact,
   onOpenWeChat,
-  onSwitchNext,
-  prefersReducedMotion,
+  onRotateNext,
 }) => {
-  const portraitVariants = {
-    initial: prefersReducedMotion
-      ? { opacity: 1, scale: 1 }
-      : { opacity: 0, scale: 0.94 },
-    animate: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: prefersReducedMotion ? 0.12 : 0.4,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
+  const tabIndexValue = isActive ? 0 : -1;
 
   return (
     <div className="dbc-profile-body">
@@ -78,7 +65,7 @@ const ExecutiveProfileView = ({
         </div>
       </header>
 
-      {/* 2. Clean Editorial Kicker (Digital Business Card — zero clunky pill clutter) */}
+      {/* 2. Digital Business Card Badge (Clean editorial kicker) */}
       <div className="dbc-kicker">
         <span className="dbc-kicker-rule" aria-hidden="true" />
         <span className="dbc-kicker-text">{profile.badge}</span>
@@ -86,12 +73,7 @@ const ExecutiveProfileView = ({
       </div>
 
       {/* 3. Executive Portrait Hero Anchor */}
-      <motion.div
-        className="dbc-portrait-stage"
-        variants={portraitVariants}
-        initial="initial"
-        animate="animate"
-      >
+      <div className="dbc-portrait-stage">
         <PortraitHaloAccent themeKey={profile.themeKey} />
         <div className="dbc-portrait-ring">
           {hasValidPortrait ? (
@@ -120,11 +102,15 @@ const ExecutiveProfileView = ({
             </div>
           )}
         </div>
-      </motion.div>
+      </div>
 
       {/* 4, 5, 6. Executive Identity */}
       <div className="dbc-identity">
-        <h1 className="dbc-name">{profile.executive.name}</h1>
+        {isActive ? (
+          <h1 className="dbc-name">{profile.executive.name}</h1>
+        ) : (
+          <h2 className="dbc-name">{profile.executive.name}</h2>
+        )}
         <p className="dbc-position">{profile.executive.title}</p>
         <p className="dbc-description">{profile.executive.description}</p>
       </div>
@@ -135,14 +121,15 @@ const ExecutiveProfileView = ({
           type="button"
           className="dbc-cta-btn"
           onClick={onSaveContact}
+          tabIndex={tabIndexValue}
         >
           <FaUserPlus className="dbc-cta-icon" aria-hidden="true" />
           <span>{profile.saveContactLabel}</span>
         </button>
       </div>
 
-      {/* 8–12. Unified Architectural Contact Directory (Clean inset dividers, no stacked box clutter) */}
-      <section className="dbc-directory" aria-label="Contact channels">
+      {/* 8–11. Unified Architectural Contact Directory */}
+      <section className="dbc-directory" aria-label={`${profile.brand.name} contact channels`}>
         {profile.contactLinks.map((contact) => {
           const iconEl = CONTACT_ICONS[contact.icon] || CONTACT_ICONS.globe;
 
@@ -153,6 +140,7 @@ const ExecutiveProfileView = ({
                 type="button"
                 className="dbc-contact-row"
                 onClick={() => onOpenWeChat(contact)}
+                tabIndex={tabIndexValue}
               >
                 <span className="dbc-contact-icon">{iconEl}</span>
                 <span className="dbc-contact-copy">
@@ -172,6 +160,8 @@ const ExecutiveProfileView = ({
               target={isMailto ? undefined : "_blank"}
               rel={isMailto ? undefined : "noopener noreferrer"}
               className="dbc-contact-row"
+              tabIndex={tabIndexValue}
+              draggable="false"
             >
               <span className="dbc-contact-icon">{iconEl}</span>
               <span className="dbc-contact-copy">
@@ -184,7 +174,7 @@ const ExecutiveProfileView = ({
         })}
       </section>
 
-      {/* 13. Social Media */}
+      {/* 12. Social Media */}
       {profile.socialLinks.length > 0 && (
         <section className="dbc-section" aria-label="Social media">
           <div className="dbc-section-label">
@@ -201,6 +191,8 @@ const ExecutiveProfileView = ({
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 className="dbc-social-btn"
+                tabIndex={tabIndexValue}
+                draggable="false"
               >
                 {SOCIAL_ICONS[social.variant]}
               </a>
@@ -209,9 +201,12 @@ const ExecutiveProfileView = ({
         </section>
       )}
 
-      {/* 14. Accepted Payment Methods */}
+      {/* Accepted Payment Methods */}
       {profile.paymentMethods.length > 0 && (
-        <section className="dbc-section dbc-section--payments" aria-label="Accepted payment methods">
+        <section
+          className="dbc-section dbc-section--payments"
+          aria-label="Accepted payment methods"
+        >
           <div className="dbc-section-label">
             <span className="dbc-section-rule" aria-hidden="true" />
             <span>We Accept</span>
@@ -227,21 +222,21 @@ const ExecutiveProfileView = ({
         </section>
       )}
 
-      {/* Subtle Interactive Swipe Cue */}
+      {/* Subtle Cylinder Rotation Prompt */}
       <div className="dbc-swipe-cue-wrap">
         <button
           type="button"
           className="dbc-swipe-cue"
-          onClick={onSwitchNext}
-          aria-label={`Swipe or tap to explore ${otherProfileName}`}
+          onClick={onRotateNext}
+          tabIndex={tabIndexValue}
+          aria-label={`Rotate cylinder to ${otherProfileName}`}
         >
-          <FaChevronLeft className="dbc-swipe-cue-arrow" aria-hidden="true" />
-          <span>Swipe to explore another executive profile</span>
-          <FaChevronRight className="dbc-swipe-cue-arrow" aria-hidden="true" />
+          <FaSyncAlt className="dbc-swipe-cue-spin" aria-hidden="true" />
+          <span>Swipe or rotate for {otherProfileName}</span>
         </button>
       </div>
 
-      {/* 15. Copyright Footer */}
+      {/* 13. Copyright Footer */}
       <footer className="dbc-footer">
         <div className="dbc-footer-rule" aria-hidden="true" />
         <p className="dbc-copyright">
