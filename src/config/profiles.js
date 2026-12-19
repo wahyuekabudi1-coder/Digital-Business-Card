@@ -4,12 +4,13 @@
 // Strictly isolated data per profile so contact numbers, emails, websites,
 // portraits, social links, and vCards never cross-contaminate.
 
-import smartJourneyPortrait from "../assets/portrait.js";
 import wechatQrImg from "../assets/wechat-qr.js";
 
-// Official brand logos provided directly by the user (unmodified proportions & transparency)
+// Official brand logos and portrait provided directly by the user
 const SMART_JOURNEY_LOGO_PATH = "/assets/aistudio/SJ_LOGO_FIX_1S_8252d339.png";
 const SMART_TECH_LOGO_PATH = "/assets/aistudio/smart-tech-logo_0eff7be8.png";
+const SMART_JOURNEY_PORTRAIT_PATH =
+  "/assets/aistudio/Potret_Formal_Pria_dengan_Jas_Hitam_31be47a9.png";
 
 const smartJourneyWhatsappText = encodeURIComponent(
   "Halo Pak Wahyu, saya menghubungi Anda melalui Kartu Nama Digital Smart Journey. Saya ingin bertanya mengenai layanan tour & transportasi."
@@ -36,7 +37,7 @@ export const EXECUTIVE_PROFILES = [
       title: "Founder & CEO",
       description:
         "Smart Journey is your trusted travel companion for tours, airport transfer, taxi, and car rental in East Java & Bali.",
-      portrait: smartJourneyPortrait,
+      portrait: SMART_JOURNEY_PORTRAIT_PATH,
       portraitAlt: "Wahyu Eka Budi Tania — Founder & CEO, Smart Journey",
       portraitFallbackInitials: "WE",
     },

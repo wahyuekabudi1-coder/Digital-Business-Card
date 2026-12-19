@@ -121,14 +121,6 @@ const BusinessCard = () => {
   const rotateNext = useCallback(() => rotateBy(1), [rotateBy]);
   const rotatePrev = useCallback(() => rotateBy(-1), [rotateBy]);
 
-  const selectProfile = useCallback(
-    (targetIdx) => {
-      if (targetIdx === activeIndex) return;
-      rotateBy(targetIdx > activeIndex ? 1 : -1);
-    },
-    [activeIndex, rotateBy]
-  );
-
   // Keyboard Left / Right arrow rotation
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -328,64 +320,6 @@ const BusinessCard = () => {
       />
 
       <div className="cyl-layout-shell">
-        {/* Stationary Minimalist Cylinder Controller HUD (Above the 3D Column) */}
-        <nav className="cyl-hud" aria-label="3D Cylinder executive profile navigation">
-          <div className="cyl-hud-left" aria-live="polite">
-            <span className="cyl-hud-index">
-              <span className="cyl-hud-current">{activeProfile.indexLabel}</span>
-              <span className="cyl-hud-slash" aria-hidden="true">
-                /
-              </span>
-              <span>{String(totalProfiles).padStart(2, "0")}</span>
-            </span>
-            <span className="cyl-hud-sep" aria-hidden="true">
-              ·
-            </span>
-            <span className="cyl-hud-brand">{activeProfile.brand.name}</span>
-          </div>
-
-          <div className="cyl-hud-controls">
-            <button
-              type="button"
-              className="dbc-nav-icon-btn"
-              onClick={rotatePrev}
-              aria-label="Rotate cylinder left to previous profile"
-            >
-              <FaChevronLeft aria-hidden="true" />
-            </button>
-
-            <div
-              className="dbc-dots"
-              role="tablist"
-              aria-label="Select executive face on cylinder"
-            >
-              {EXECUTIVE_PROFILES.map((item, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    aria-label={`${item.indexLabel} — ${item.brand.name}`}
-                    className={`dbc-dot ${isSelected ? "is-active" : ""}`}
-                    onClick={() => selectProfile(idx)}
-                  />
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              className="dbc-nav-icon-btn"
-              onClick={rotateNext}
-              aria-label="Rotate cylinder right to next profile"
-            >
-              <FaChevronRight aria-hidden="true" />
-            </button>
-          </div>
-        </nav>
-
         {/* Main 3D Stage Row (Desktop side arrows + Central 3D Vertical Cylinder) */}
         <div className="cyl-stage-row">
           <button

@@ -127,121 +127,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
 }
 
-/* ---- Stationary Minimalist Cylinder Controller HUD ---- */
-.cyl-hud {
-  width: 100%;
-  max-width: 416px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 8px 6px 14px;
-  border-radius: 9999px;
-  background: var(--control-surface);
-  border: 1px solid var(--control-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  transition: background-color 0.6s ease, border-color 0.6s ease;
-}
-
-.cyl-hud-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.cyl-hud-index {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 3px;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.cyl-hud-current {
-  color: var(--accent-soft);
-  transition: color 0.45s ease;
-}
-
-.cyl-hud-slash {
-  opacity: 0.42;
-}
-
-.cyl-hud-sep {
-  color: var(--text-muted);
-  opacity: 0.45;
-}
-
-.cyl-hud-brand {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-main);
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cyl-hud-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.dbc-nav-icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--text-body);
-  font-size: 11px;
-  cursor: pointer;
-  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.dbc-nav-icon-btn:hover {
-  color: var(--accent-soft);
-  background: rgba(255, 255, 255, 0.07);
-  border-color: var(--control-border);
-}
-
-.dbc-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 4px;
-}
-
-.dbc-dot {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border: none;
-  border-radius: 9999px;
-  background: var(--dot-idle);
-  cursor: pointer;
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
-}
-
-.dbc-dot.is-active {
-  width: 22px;
-  background: var(--dot-active);
-}
-
-.dbc-nav-icon-btn:focus-visible,
-.dbc-dot:focus-visible,
 .dbc-side-nav:focus-visible,
 .dbc-cta-btn:focus-visible,
 .dbc-contact-row:focus-visible,
@@ -1382,7 +1269,6 @@
   .cyl-floor-shadow,
   .dbc-card-bg,
   .dbc-decor,
-  .dbc-dot,
   .dbc-cta-btn,
   .dbc-contact-row,
   .dbc-social-btn,
