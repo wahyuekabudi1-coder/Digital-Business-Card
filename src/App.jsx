@@ -9,6 +9,7 @@ function App() {
         <Routes>
           <Route path="/" element={<BusinessCard />} />
           <Route path="/card" element={<BusinessCard />} />
+          <Route path="*" element={<BusinessCard />} />
         </Routes>
       </BrowserRouter>
     </div>

@@ -1,224 +1,433 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { FaChevronRight, FaChevronLeft, FaCheckCircle } from "react-icons/fa";
 import {
-  FaGlobe,
-  FaWhatsapp,
-  FaWeixin,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaInstagram,
-  FaTiktok,
-  FaChevronRight,
-  FaUserPlus,
-  FaCheckCircle,
-} from "react-icons/fa";
-import { profile, contactLinks, socialLinks, paymentMethods, footer } from "../mock.js";
-import PaymentLogo from "./PaymentLogos.jsx";
+  EXECUTIVE_PROFILES,
+  DEFAULT_PROFILE_INDEX,
+  getProfileIndexById,
+} from "../config/profiles.js";
+import { SmartJourneyDecor, SmartTechDecor } from "./BrandDecorations.jsx";
+import ExecutiveProfileView from "./ExecutiveProfileView.jsx";
 import WeChatModal from "./WeChatModal.jsx";
 import { downloadVCard } from "../utils/vcard.js";
-import logo from "../assets/logo.js";
-import portrait from "../assets/portrait.js";
-import worldmap from "../assets/worldmap.js";
 import "./BusinessCard.css";
 
-const contactIcon = {
-  globe: <FaGlobe />,
-  whatsapp: <FaWhatsapp />,
-  wechat: <FaWeixin />,
-  email: <FaEnvelope />,
-  location: <FaMapMarkerAlt />,
-};
-
-const socialIcon = {
-  instagram: <FaInstagram />,
-  tiktok: <FaTiktok />,
-  xiaohongshu: <span className="xhs-text">小红书</span>,
-};
+const SWIPE_THRESHOLD = 46;
 
 const BusinessCard = () => {
-  const [isWeChatModalOpen, setIsWeChatModalOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const [activeIndex, setActiveIndex] = useState(() => {
+    if (typeof window === "undefined") return DEFAULT_PROFILE_INDEX;
+    const params = new URLSearchParams(window.location.search);
+    return getProfileIndexById(params.get("profile"));
+  });
+
+  const [direction, setDirection] = useState(1);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [portraitFailedMap, setPortraitFailedMap] = useState({});
+  const [wechatModalState, setWechatModalState] = useState({
+    isOpen: false,
+    wechatId: "SJTRANS",
+    wechatQr: null,
+  });
   const [toastMessage, setToastMessage] = useState("");
 
-  const showToast = (msg) => {
+  const toastTimerRef = useRef(null);
+  const pointerStartRef = useRef(null);
+
+  const totalProfiles = EXECUTIVE_PROFILES.length;
+  const activeProfile = EXECUTIVE_PROFILES[activeIndex];
+  const otherProfile = EXECUTIVE_PROFILES[(activeIndex + 1) % totalProfiles];
+  const isSmartTech = activeProfile.themeKey === "smart-tech";
+
+  const showToast = useCallback((msg) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage("");
-    }, 3000);
+    toastTimerRef.current = setTimeout(() => setToastMessage(""), 3000);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  // Synchronize browser theme-color bar with active brand theme
+  useEffect(() => {
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme && activeProfile.themeColor) {
+      metaTheme.setAttribute("content", activeProfile.themeColor);
+    }
+  }, [activeProfile.themeColor]);
+
+  const goToProfile = useCallback(
+    (targetIndex, explicitDirection) => {
+      const normalized =
+        ((targetIndex % totalProfiles) + totalProfiles) % totalProfiles;
+      if (normalized === activeIndex) return;
+
+      const computedDirection =
+        explicitDirection !== undefined
+          ? explicitDirection
+          : normalized > activeIndex
+            ? 1
+            : -1;
+
+      setDirection(computedDirection);
+      setActiveIndex(normalized);
+      setWechatModalState((prev) => ({ ...prev, isOpen: false }));
+    },
+    [activeIndex, totalProfiles]
+  );
+
+  const handleNext = useCallback(() => {
+    goToProfile(activeIndex + 1, 1);
+  }, [activeIndex, goToProfile]);
+
+  const handlePrev = useCallback(() => {
+    goToProfile(activeIndex - 1, -1);
+  }, [activeIndex, goToProfile]);
+
+  // Keyboard navigation (Left/Right arrow keys)
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (wechatModalState.isOpen) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleNext();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handlePrev();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleNext, handlePrev, wechatModalState.isOpen]);
+
+  // Horizontal touch swipe with smart vertical scroll preservation
+  const handleTouchStart = (e) => {
+    if (wechatModalState.isOpen || e.touches.length !== 1) return;
+    const touch = e.touches[0];
+    pointerStartRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      locked: null,
+      type: "touch",
+    };
+  };
+
+  const handleTouchMove = (e) => {
+    if (!pointerStartRef.current || pointerStartRef.current.type !== "touch") {
+      return;
+    }
+    const touch = e.touches[0];
+    const dx = touch.clientX - pointerStartRef.current.x;
+    const dy = touch.clientY - pointerStartRef.current.y;
+
+    if (pointerStartRef.current.locked === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      pointerStartRef.current.locked =
+        Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
+    }
+
+    if (pointerStartRef.current.locked === "x") {
+      setIsDragging(true);
+      setDragOffset(Math.max(-68, Math.min(68, dx * 0.42)));
+    }
+  };
+
+  const finishSwipe = (dx) => {
+    setIsDragging(false);
+    setDragOffset(0);
+    if (Math.abs(dx) >= SWIPE_THRESHOLD) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    }
+    pointerStartRef.current = null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!pointerStartRef.current || pointerStartRef.current.type !== "touch") {
+      return;
+    }
+    if (pointerStartRef.current.locked === "x" && e.changedTouches.length > 0) {
+      finishSwipe(e.changedTouches[0].clientX - pointerStartRef.current.x);
+    } else {
+      setIsDragging(false);
+      setDragOffset(0);
+      pointerStartRef.current = null;
+    }
+  };
+
+  // Desktop mouse drag support
+  const handleMouseDown = (e) => {
+    if (wechatModalState.isOpen || e.button !== 0) return;
+    if (e.target.closest("a, button, input, textarea, [role='dialog']")) return;
+    pointerStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      locked: null,
+      type: "mouse",
+    };
+  };
+
+  const handleMouseMove = (e) => {
+    if (!pointerStartRef.current || pointerStartRef.current.type !== "mouse") {
+      return;
+    }
+    const dx = e.clientX - pointerStartRef.current.x;
+    const dy = e.clientY - pointerStartRef.current.y;
+
+    if (pointerStartRef.current.locked === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      pointerStartRef.current.locked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    }
+
+    if (pointerStartRef.current.locked === "x") {
+      setIsDragging(true);
+      setDragOffset(Math.max(-68, Math.min(68, dx * 0.42)));
+    }
+  };
+
+  const handleMouseUp = (e) => {
+    if (!pointerStartRef.current || pointerStartRef.current.type !== "mouse") {
+      return;
+    }
+    if (pointerStartRef.current.locked === "x") {
+      finishSwipe(e.clientX - pointerStartRef.current.x);
+    } else {
+      setIsDragging(false);
+      setDragOffset(0);
+      pointerStartRef.current = null;
+    }
   };
 
   const handleSaveContact = () => {
     try {
-      downloadVCard(profile);
-      showToast("Kontak berhasil diunduh! Siap disimpan ke kontak HP.");
+      downloadVCard(activeProfile);
+      showToast(activeProfile.saveContactToast);
     } catch (e) {
       console.error("Save contact failed", e);
     }
   };
 
-  const handleLinkClick = (contact) => {
-    if (contact.key === "wechat") {
-      setIsWeChatModalOpen(true);
-      return;
-    }
-    if (!contact.href) return;
-    window.open(contact.href, "_blank", "noopener,noreferrer");
+  const handleOpenWeChat = (contact) => {
+    setWechatModalState({
+      isOpen: true,
+      wechatId: contact.wechatId || "SJTRANS",
+      wechatQr: contact.wechatQr || null,
+    });
   };
 
-  const open = (href) => {
-    if (!href) return;
-    window.open(href, "_blank", "noopener,noreferrer");
+  // Cinematic 350–450ms horizontal slide transition
+  const slideVariants = {
+    enter: (dir) => ({
+      x: prefersReducedMotion ? 0 : dir > 0 ? 54 : -54,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        duration: prefersReducedMotion ? 0.14 : 0.34,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+    exit: (dir) => ({
+      x: prefersReducedMotion ? 0 : dir > 0 ? -54 : 54,
+      opacity: 0,
+      transition: {
+        duration: prefersReducedMotion ? 0.1 : 0.2,
+        ease: [0.4, 0, 1, 1],
+      },
+    }),
   };
+
+  const hasValidPortrait =
+    Boolean(activeProfile.executive.portrait) &&
+    !portraitFailedMap[activeProfile.id];
 
   return (
-    <div className="sj-stage">
-      <div className="sj-card">
-        {/* Decorative layers */}
-        <img src={worldmap} alt="" className="sj-worldmap" aria-hidden="true" />
-        <svg
-          className="sj-swoosh"
-          viewBox="0 0 200 400"
-          preserveAspectRatio="none"
+    <div
+      className={`dbc-stage dbc-theme--${activeProfile.themeKey}`}
+      data-active-profile={activeProfile.id}
+    >
+      {/* Smooth GPU-composited outer ambient stage backdrops */}
+      <div
+        className={`dbc-stage-bg dbc-stage-bg--journey ${!isSmartTech ? "is-active" : ""}`}
+        aria-hidden="true"
+      />
+      <div
+        className={`dbc-stage-bg dbc-stage-bg--tech ${isSmartTech ? "is-active" : ""}`}
+        aria-hidden="true"
+      />
+
+      {/* Desktop flanking navigation control (Previous) */}
+      <button
+        type="button"
+        className="dbc-side-nav dbc-side-nav--prev"
+        onClick={handlePrev}
+        aria-label={`Switch to ${otherProfile.brand.name}`}
+        title={`Switch to ${otherProfile.brand.name}`}
+      >
+        <FaChevronLeft aria-hidden="true" />
+      </button>
+
+      <main
+        className={`dbc-card ${isDragging ? "is-dragging" : ""}`}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseUp}
+        aria-label={`${activeProfile.brand.name} Digital Business Card`}
+      >
+        {/* Crossfading dual brand canvas gradients */}
+        <div
+          className={`dbc-card-bg dbc-card-bg--journey ${!isSmartTech ? "is-active" : ""}`}
           aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#f6e27a" />
-              <stop offset="45%" stopColor="#d4af37" />
-              <stop offset="100%" stopColor="#8a6a1f" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M195 -10 C 150 90, 210 200, 120 410"
-            fill="none"
-            stroke="url(#goldLine)"
-            strokeWidth="1.6"
-          />
-        </svg>
-
-        {/* Header / Logo */}
-        <header className="sj-header">
-          <div className="sj-header-main">
-            <img src={logo} alt="Smart Journey" className="sj-logo" />
-            <div className="sj-logo-text">
-              <div className="sj-brand">Smart Journey</div>
-              <div className="sj-tagline">Go Beyond.</div>
-            </div>
-          </div>
-        </header>
-
-        {/* Digital Business Card Badge */}
-        <div className="sj-badge-digital">
-          <span className="sj-badge-dot" />
-          <span>DIGITAL BUSINESS CARD</span>
-        </div>
-
-        {/* Portrait */}
-        <div className="sj-portrait-wrap">
-          <div className="sj-portrait-ring">
-            <img src={portrait} alt={profile.name} className="sj-portrait" />
-          </div>
-        </div>
-
-        {/* Identity */}
-        <h1 className="sj-name">{profile.name}</h1>
-        <div className="sj-title">{profile.title}</div>
-        <p className="sj-desc">{profile.description}</p>
-
-        {/* Action Button: Save Contact */}
-        <div className="sj-action-bar">
-          <button
-            type="button"
-            className="sj-btn-action sj-btn-action--primary"
-            onClick={handleSaveContact}
-          >
-            <FaUserPlus className="sj-btn-icon" />
-            <span>Save Contact</span>
-          </button>
-        </div>
-
-        {/* Contact cards */}
-        <div className="sj-links">
-          {contactLinks.map((c) => (
-            <button
-              key={c.key}
-              className={`sj-link sj-link--${c.variant}`}
-              onClick={() => handleLinkClick(c)}
-              type="button"
-            >
-              <span className={`sj-icon sj-icon--${c.variant}`}>
-                {contactIcon[c.icon]}
-              </span>
-              <span className="sj-link-body">
-                <span className="sj-link-title">{c.title}</span>
-                <span className="sj-link-sub">{c.subtitle}</span>
-              </span>
-              <FaChevronRight className="sj-chevron" />
-            </button>
-          ))}
-        </div>
-
-        {/* Follow us */}
-        <div className="sj-follow">
-          <span className="sj-follow-line" />
-          <span className="sj-follow-text">Follow us :</span>
-          <span className="sj-follow-line" />
-        </div>
-
-        <div className="sj-socials">
-          {socialLinks.map((s) => (
-            <button
-              key={s.key}
-              type="button"
-              aria-label={s.label}
-              className={`sj-social sj-social--${s.variant}`}
-              onClick={() => open(s.href)}
-            >
-              {socialIcon[s.variant]}
-            </button>
-          ))}
-        </div>
-
-        {/* Payment methods */}
-        <div className="sj-follow sj-pay-head">
-          <span className="sj-follow-line" />
-          <span className="sj-follow-text">We Accept :</span>
-          <span className="sj-follow-line" />
-        </div>
-        <div className="sj-payments">
-          {paymentMethods.map((p) => (
-            <div key={p.key} className="sj-pay" title={p.name}>
-              <PaymentLogo id={p.key} />
-            </div>
-          ))}
-        </div>
-
-        {/* Footer (No bottom logo in copyright section) */}
-        <div className="sj-footer">
-          <div className="sj-footer-divider">
-            <span className="sj-footer-line" />
-          </div>
-          <div className="sj-copy">
-            © {footer.year} <strong>{footer.company}</strong> {footer.rights}
-          </div>
-        </div>
-
-        {/* WeChat Barcode Modal */}
-        <WeChatModal
-          isOpen={isWeChatModalOpen}
-          onClose={() => setIsWeChatModalOpen(false)}
-          wechatId="SJTRANS"
+        />
+        <div
+          className={`dbc-card-bg dbc-card-bg--tech ${isSmartTech ? "is-active" : ""}`}
+          aria-hidden="true"
         />
 
-        {/* Toast Notification */}
+        {/* Brand-Exclusive Decorative Stripping & Architectural Artwork */}
+        <SmartJourneyDecor isActive={!isSmartTech} />
+        <SmartTechDecor isActive={isSmartTech} />
+
+        {/* Minimalist Editorial Top Switcher Bar (Clean, unobtrusive, zero heavy chrome) */}
+        <nav className="dbc-topbar" aria-label="Executive profile switcher">
+          <div className="dbc-index-readout" aria-live="polite">
+            <span className="dbc-index-current">{activeProfile.indexLabel}</span>
+            <span className="dbc-index-slash" aria-hidden="true">
+              /
+            </span>
+            <span className="dbc-index-total">
+              {String(totalProfiles).padStart(2, "0")}
+            </span>
+          </div>
+
+          <div className="dbc-topbar-controls">
+            <button
+              type="button"
+              className="dbc-nav-icon-btn"
+              onClick={handlePrev}
+              aria-label="Previous executive profile"
+            >
+              <FaChevronLeft aria-hidden="true" />
+            </button>
+
+            <div
+              className="dbc-dots"
+              role="tablist"
+              aria-label="Select executive profile"
+            >
+              {EXECUTIVE_PROFILES.map((item, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-label={`${item.indexLabel} — ${item.brand.name}`}
+                    className={`dbc-dot ${isSelected ? "is-active" : ""}`}
+                    onClick={() => goToProfile(idx)}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="dbc-nav-icon-btn"
+              onClick={handleNext}
+              aria-label="Next executive profile"
+            >
+              <FaChevronRight aria-hidden="true" />
+            </button>
+          </div>
+        </nav>
+
+        {/* Cinematic Horizontal Slide Viewport */}
+        <div
+          className="dbc-slide-track"
+          style={
+            dragOffset !== 0
+              ? {
+                  transform: `translate3d(${dragOffset}px, 0, 0)`,
+                  transition: "none",
+                }
+              : undefined
+          }
+        >
+          <AnimatePresence mode="wait" custom={direction} initial={false}>
+            <motion.div
+              key={activeProfile.id}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              className="dbc-slide-panel"
+            >
+              <ExecutiveProfileView
+                profile={activeProfile}
+                otherProfileName={otherProfile.brand.name}
+                hasValidPortrait={hasValidPortrait}
+                onPortraitError={() =>
+                  setPortraitFailedMap((prev) => ({
+                    ...prev,
+                    [activeProfile.id]: true,
+                  }))
+                }
+                onSaveContact={handleSaveContact}
+                onOpenWeChat={handleOpenWeChat}
+                onSwitchNext={handleNext}
+                prefersReducedMotion={prefersReducedMotion}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Profile-specific WeChat Barcode Modal */}
+        <WeChatModal
+          isOpen={wechatModalState.isOpen}
+          onClose={() =>
+            setWechatModalState((prev) => ({ ...prev, isOpen: false }))
+          }
+          wechatId={wechatModalState.wechatId}
+          wechatQr={wechatModalState.wechatQr}
+          themeKey={activeProfile.themeKey}
+        />
+
+        {/* Subtle Confirmation Toast */}
         {toastMessage && (
-          <div className="sj-toast">
-            <FaCheckCircle className="sj-toast-icon" />
+          <div className="dbc-toast" role="status" aria-live="polite">
+            <FaCheckCircle className="dbc-toast-icon" aria-hidden="true" />
             <span>{toastMessage}</span>
           </div>
         )}
-      </div>
+      </main>
+
+      {/* Desktop flanking navigation control (Next) */}
+      <button
+        type="button"
+        className="dbc-side-nav dbc-side-nav--next"
+        onClick={handleNext}
+        aria-label={`Switch to ${otherProfile.brand.name}`}
+        title={`Switch to ${otherProfile.brand.name}`}
+      >
+        <FaChevronRight aria-hidden="true" />
+      </button>
     </div>
   );
 };
 
 export default BusinessCard;
-

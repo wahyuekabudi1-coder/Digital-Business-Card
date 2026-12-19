@@ -1,11 +1,28 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaWeixin, FaCopy, FaCheck, FaTimes, FaDownload } from "react-icons/fa";
-import wechatQrImg from "../assets/wechat-qr.js";
+import defaultWechatQrImg from "../assets/wechat-qr.js";
 
-const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
+const WeChatModal = ({
+  isOpen,
+  onClose,
+  wechatId = "SJTRANS",
+  wechatQr = null,
+  themeKey = "smart-journey",
+}) => {
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleEsc = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
+
+  const qrSource = wechatQr || defaultWechatQrImg;
 
   const handleCopy = async () => {
     try {
@@ -28,7 +45,7 @@ const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
 
   const handleDownloadBarcode = () => {
     const link = document.createElement("a");
-    link.href = wechatQrImg || "/wechat-qr.jpeg";
+    link.href = qrSource || "/wechat-qr.jpeg";
     link.download = `WeChat-${wechatId}-Barcode.jpeg`;
     document.body.appendChild(link);
     link.click();
@@ -38,7 +55,7 @@ const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
   return (
     <div className="sj-modal-overlay" onClick={onClose}>
       <div
-        className="sj-modal-card"
+        className={`sj-modal-card sj-modal-card--${themeKey}`}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -50,28 +67,28 @@ const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
           aria-label="Tutup"
           type="button"
         >
-          <FaTimes />
+          <FaTimes aria-hidden="true" />
         </button>
 
         <div className="sj-modal-header">
           <div className="sj-wechat-badge">
-            <FaWeixin className="sj-wechat-badge-icon" />
+            <FaWeixin className="sj-wechat-badge-icon" aria-hidden="true" />
             <span>WECHAT CONTACT</span>
           </div>
           <h2 id="wechat-modal-title" className="sj-modal-title">
             WeChat Barcode
           </h2>
           <p className="sj-modal-subtitle">
-            Pindai barcode ini di aplikasi WeChat atau salin ID untuk menambahkan kontak.
+            Pindai barcode ini di aplikasi WeChat atau salin ID untuk menambahkan
+            kontak.
           </p>
         </div>
 
-        {/* WeChat Barcode Box */}
         <div className="sj-wechat-qr-wrapper">
           <div className="sj-wechat-qr-inner">
             <img
-              src={wechatQrImg}
-              alt="WeChat Barcode"
+              src={qrSource}
+              alt={`WeChat Barcode for ${wechatId}`}
               className="sj-wechat-qr-img"
               referrerPolicy="no-referrer"
             />
@@ -82,14 +99,13 @@ const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
           </div>
         </div>
 
-        {/* Actions */}
         <div className="sj-modal-actions">
           <button
             type="button"
             className="sj-modal-btn sj-modal-btn--wechat"
             onClick={handleCopy}
           >
-            {copied ? <FaCheck /> : <FaCopy />}
+            {copied ? <FaCheck aria-hidden="true" /> : <FaCopy aria-hidden="true" />}
             <span>{copied ? "ID Tersalin!" : "Salin ID WeChat"}</span>
           </button>
           <button
@@ -97,7 +113,7 @@ const WeChatModal = ({ isOpen, onClose, wechatId = "SJTRANS" }) => {
             className="sj-modal-btn sj-modal-btn--outline"
             onClick={handleDownloadBarcode}
           >
-            <FaDownload />
+            <FaDownload aria-hidden="true" />
             <span>Simpan Barcode</span>
           </button>
         </div>
